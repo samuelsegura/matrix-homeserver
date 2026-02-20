@@ -1,0 +1,23 @@
+# Secrets
+*.key
+*.pem
+*.secret
+registration_shared_secret
+
+# Configs with real data
+homeserver.yaml
+*.conf
+
+# Database
+*.db
+*.sql
+
+# Logs
+*.log
+
+# Backups
+backup/
+*.tar.gz
+
+# Environment
+.env

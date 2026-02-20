@@ -1,0 +1,46 @@
+# Matrix Homeserver - Nginx Configuration
+# Replace matrix.example.com with your actual domain
+
+# HTTP to HTTPS redirect
+server {
+    listen 80;
+    listen [::]:80;
+    server_name matrix.example.com;
+    
+    # Managed by Certbot - redirects to HTTPS
+    if ($host = matrix.example.com) {
+        return 301 https://$host$request_uri\;
+    }
+    return 404;
+}
+
+# HTTPS server
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl ipv6only=on;
+    server_name matrix.example.com;
+
+    # SSL certificates (managed by Certbot)
+    ssl_certificate /etc/letsencrypt/live/matrix.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/matrix.example.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # .well-known delegation for client/server discovery
+    location /.well-known/matrix {
+        root /var/www/matrix.example.com;
+        default_type application/json;
+        add_header Access-Control-Allow-Origin *;
+    }
+
+    # Matrix client-server and Synapse admin APIs
+    location ~ ^(/_matrix|/_synapse/) {
+        proxy_pass http://localhost:8008\;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $host;
+        
+        # Max upload size for media (photos, videos)
+        client_max_body_size 50M;
+    }
+}

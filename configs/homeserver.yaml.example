@@ -1,0 +1,59 @@
+# Configuration file for Synapse.
+#
+# Full documentation: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html
+
+# CRITICAL: Server identity - appears in all user IDs (@user:example.com)
+# Change this to your actual domain
+server_name: "example.com"
+
+pid_file: /opt/synapse/homeserver.pid
+
+# Network listeners
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    bind_addresses: ['::1', '127.0.0.1']
+    resources:
+      - names: [client, federation]
+        compress: false
+
+# Database configuration
+database:
+  name: psycopg2
+  args:
+    user: synapse_user
+    password: CHANGE_ME_STRONG_PASSWORD
+    database: synapse
+    host: localhost
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+# Logging
+log_config: "/opt/synapse/example.com.log.config"
+
+# Media storage
+media_store_path: /opt/synapse/media_store
+
+# Registration settings
+enable_registration: true
+registration_requires_token: true
+registration_shared_secret: "CHANGE_ME_RANDOM_SECRET"
+
+# Privacy
+report_stats: false
+
+# Security secrets (generate with: pwgen -s 64 1)
+macaroon_secret_key: "CHANGE_ME_SECRET_KEY"
+form_secret: "CHANGE_ME_FORM_SECRET"
+
+# Signing key
+signing_key_path: "/opt/synapse/example.com.signing.key"
+
+# Federation trust
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+# vim:ft=yaml
