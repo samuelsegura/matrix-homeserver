@@ -10,7 +10,7 @@ I built my own encrypted messaging server so my wife and I could share photos of
 
 ### Why I Did This
 
-Got tired of wondering what Meta/Google/Apple do with our family photos. Wanted a private space where we control everything—no ads, no algorithms, no surveillance capitalism.
+Got tired of wondering what Meta/Google/Apple do with our family photos. Wanted a private space where we control everything.
 
 Also a great excuse to learn how distributed systems actually work.
 
